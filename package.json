@@ -1,0 +1,22 @@
+{
+  "name": "telestream-wirecast",
+  "version": "0.5.0",
+  "main": "dist/main.js",
+  "type": "module",
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "test": "node --test --experimental-test-module-mocks test/*.test.mjs",
+    "package": "npm run build && companion-module-build"
+  },
+  "license": "MIT",
+  "engines": { "node": "^22.14" },
+  "dependencies": { "@companion-module/base": "~1.14.0" },
+  "devDependencies": {
+    "@companion-module/tools": "^2.7.2",
+    "@types/node": "^22.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "~5.9.3"
+  },
+  "prettier": "@companion-module/tools/.prettierrc.json"
+}

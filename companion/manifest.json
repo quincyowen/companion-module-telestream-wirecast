@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+  "id": "telestream-wirecast",
+  "name": "telestream-wirecast",
+  "shortname": "wirecast",
+  "description": "Control Telestream Wirecast (Mac) through a small local bridge app",
+  "version": "0.5.0",
+  "license": "MIT",
+  "repository": "https://github.com/quincyowen/companion-module-telestream-wirecast",
+  "bugs": "https://github.com/quincyowen/companion-module-telestream-wirecast/issues",
+  "maintainers": [{ "name": "Judson Bartels", "email": "judson@quincyowen.com" }],
+  "legacyIds": [],
+  "runtime": { "type": "node22", "api": "nodejs-ipc", "apiVersion": "0.0.0", "entrypoint": "../dist/main.js" },
+  "manufacturer": "Telestream",
+  "products": ["Wirecast"],
+  "keywords": ["Software", "Video Switcher", "Streaming"]
+}

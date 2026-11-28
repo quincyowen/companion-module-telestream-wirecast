@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>com.quincyowen.wirecast-bridge.app</string>
+	<key>CFBundleName</key><string>Wirecast Bridge</string>
+	<key>CFBundleDisplayName</key><string>Wirecast Bridge</string>
+	<key>CFBundleExecutable</key><string>WirecastBridge</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__BUILD__</string>
+	<key>LSMinimumSystemVersion</key><string>14.2</string>
+	<key>LSUIElement</key><true/>
+	<key>LSApplicationCategoryType</key><string>public.app-category.video</string>
+	<key>NSHumanReadableCopyright</key><string>Quincy Owen Solutions</string>
+	<key>NSAppleEventsUsageDescription</key><string>Wirecast Bridge controls Wirecast (shots, Go, Auto Live) and reads its menus (NDI, transitions) so Bitfocus Companion buttons can drive it.</string>
+	<key>NSAudioCaptureUsageDescription</key><string>Wirecast Bridge listens to the audio Wirecast plays so Companion buttons can show level meters. Nothing is recorded.</string>
+</dict>
+</plist>

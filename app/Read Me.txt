@@ -1,0 +1,47 @@
+Wirecast Bridge
+===============
+
+Lets Bitfocus Companion control Wirecast on this Mac: shots and tally, Go, Auto Live,
+transitions, NDI output, monitor mute and an audio meter. Needs macOS 14.2 or newer.
+Nothing else to install.
+
+Install
+-------
+1. Drag Wirecast Bridge into the Applications folder (in this window).
+2. Open Wirecast Bridge from Applications.
+   If macOS says it cannot be opened: open System Settings > Privacy & Security, scroll down,
+   click "Open Anyway" next to the message about Wirecast Bridge, and open it again.
+3. Click the Wirecast Bridge icon in the menu bar (a camera) and choose "Start at Login".
+4. Open Wirecast with your document. In the Wirecast Bridge menu, choose each item marked with
+   a warning sign to allow it:
+   - Control Wirecast, and System Events: macOS asks once; click OK / Allow.
+   - Accessibility: needed for the NDI and transition buttons. Turn on Wirecast Bridge in
+     System Settings > Privacy & Security > Accessibility.
+   - System Audio Recording: needed for the audio meter. Add Wirecast Bridge under
+     System Settings > Privacy & Security > Screen & System Audio Recording >
+     System Audio Recording Only.
+   Then choose "Restart Bridge" from the menu. Every item should show a check mark.
+
+Companion
+---------
+- Add the "Telestream Wirecast" connection (import the module package first if needed).
+- Companion on this Mac: Bridge address 127.0.0.1, port 7390, no token.
+- Companion on another computer: in the Wirecast Bridge menu choose "Allow Other Computers...",
+  then use this Mac's IP address, port 7390 and the token it shows (Copy Token).
+  The connection is not encrypted; use it on your own network only.
+
+Good to know
+------------
+- The audio meter measures what Wirecast plays to this Mac's default output. It shows nothing
+  while Wirecast's monitor audio is muted to the speaker.
+- Streaming and recording state is assumed from the last start/stop sent, because Wirecast does
+  not report it to scripts.
+- Log: Wirecast Bridge menu > Open Log.
+
+Updating
+--------
+Quit Wirecast Bridge (menu > Quit), drag the new version into Applications, replace, and open it.
+
+Removing
+--------
+Turn off "Start at Login" in its menu, quit it, and drag it from Applications to the Trash.
