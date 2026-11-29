@@ -1,6 +1,12 @@
 import type { BridgeState, MeterReply } from './types.js'
 import type { Config } from './config.js'
 
+export function bridgeUrl(host: string, port: number, path: string): string {
+	let h = host.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+	if (!h.startsWith('[') && (h.match(/:/g) ?? []).length > 1) h = `[${h}]`
+	return `http://${h}:${port}${path}`
+}
+
 export class BridgeClient {
 	constructor(private config: Config) {}
 
@@ -9,7 +15,7 @@ export class BridgeClient {
 	}
 
 	private url(path: string): string {
-		return `http://${this.config.host}:${this.config.port}${path}`
+		return bridgeUrl(this.config.host, this.config.port, path)
 	}
 
 	private headers(): Record<string, string> {
