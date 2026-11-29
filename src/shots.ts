@@ -80,8 +80,11 @@ export async function resolveShot(
 		return { layerId, shotName: name }
 	}
 	const v = String(options.shot ?? '')
-	if (v === NO_SHOT || !v.includes(':')) return null
-	const [l, s] = v.split(':').map(Number)
+	if (v === NO_SHOT) return null
+	const parts = v.split(':')
+	if (parts.length !== 2 || parts[0].trim() === '' || parts[1].trim() === '') return null
+	const l = Number(parts[0].trim())
+	const s = Number(parts[1].trim())
 	if (!Number.isInteger(l) || !Number.isInteger(s)) return null
 	return { layerId: l, shotId: s }
 }
