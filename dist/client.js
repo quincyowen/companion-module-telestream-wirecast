@@ -1,3 +1,9 @@
+export function bridgeUrl(host, port, path) {
+    let h = host.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    if (!h.startsWith('[') && (h.match(/:/g) ?? []).length > 1)
+        h = `[${h}]`;
+    return `http://${h}:${port}${path}`;
+}
 export class BridgeClient {
     config;
     constructor(config) {
@@ -7,7 +13,7 @@ export class BridgeClient {
         this.config = config;
     }
     url(path) {
-        return `http://${this.config.host}:${this.config.port}${path}`;
+        return bridgeUrl(this.config.host, this.config.port, path);
     }
     headers() {
         const h = { 'content-type': 'application/json' };
