@@ -1,8 +1,15 @@
 export function bridgeUrl(host, port, path) {
-    let h = host.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-    if (!h.startsWith('[') && (h.match(/:/g) ?? []).length > 1)
+    let h = host.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    let p = port;
+    const m = h.match(/^(\[[^\]]+\]|[^:]+):(\d+)$/);
+    if (m) {
+        h = m[1];
+        p = Number(m[2]);
+    }
+    else if (!h.startsWith('[') && h.includes(':')) {
         h = `[${h}]`;
-    return `http://${h}:${port}${path}`;
+    }
+    return `http://${h}:${p}${path}`;
 }
 export class BridgeClient {
     config;
