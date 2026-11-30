@@ -18,4 +18,39 @@ function harness(state, layers = []) {
 	return { self, check }
 }
 
-// Tests go below this line.
+const st = { running: true, assumed: { broadcasting: true, recording: false }, document: { autoLive: true, monitorMuted: false }, ndi: { on: false, label: 'NDI' }, switcher: { transitions: [{ name: 'Cut', selected: false }, { name: 'Smooth', selected: true }], speed: '' } }
+
+test('NDI output state', async (t) => {
+	const h = harness(st);
+	assert.equal(h.check('ndi_output', { state: 'on' }), false);
+	assert.equal(h.check('ndi_output', { state: 'off' }), true);
+	assert.equal(h.check('ndi_output', { state: 'unknown' }), false);
+	assert.equal(h.check('ndi_output', {}), false);
+});
+
+test('NDI unknown when the menu could not be read or there is no state', async (t) => {
+	assert.equal(harness({ running: false, assumed: { broadcasting: false, recording: false }, ndi: { on: null, label: '' } }).check('ndi_output', { state: 'unknown' }), true);
+	assert.equal(harness(null).check('ndi_output', { state: 'unknown' }), true);
+});
+
+test('selected transition', async (t) => {
+	const h = harness(st);
+	assert.equal(h.check('transition_selected', { name: 'Smooth' }), true);
+	assert.equal(h.check('transition_selected', { name: 'Cut' }), false);
+});
+
+test('document and output flags', async (t) => {
+	const h = harness(st);
+	assert.equal(h.check('auto_live'), true);
+	assert.equal(h.check('monitor_muted'), false);
+	assert.equal(h.check('broadcasting'), true);
+	assert.equal(h.check('recording'), false);
+	assert.equal(h.check('wirecast_ready'), true);
+});
+
+test('everything is false with no state', async (t) => {
+	const h = harness(null);
+	assert.equal(h.check('auto_live'), false);
+	assert.equal(h.check('wirecast_ready'), false);
+	assert.equal(h.check('transition_selected', { name: 'Cut' }), false);
+});
