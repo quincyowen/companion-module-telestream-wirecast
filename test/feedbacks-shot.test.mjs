@@ -19,3 +19,24 @@ function harness(state, layers = []) {
 }
 
 // Tests go below this line.
+
+const layers = [{ id: 1, name: 'Cameras', live: { id: 10, name: 'Wide' }, preview: { id: 11, name: 'Pulpit' }, shots: [] }];
+
+test('shot picked from the list', async () => {
+	const h = harness({ running: true }, layers);
+	assert.equal(await h.check('shot_live', { mode: 'pick', shot: '1:10' }), true);
+	assert.equal(await h.check('shot_live', { mode: 'pick', shot: '1:11' }), false);
+	assert.equal(await h.check('shot_preview', { mode: 'pick', shot: '1:11' }), true);
+});
+
+test('shot chosen by layer and name', async () => {
+	const h = harness({ running: true }, layers);
+	assert.equal(await h.check('shot_live', { mode: 'name', layer: 1, name: 'Wide' }), true);
+	assert.equal(await h.check('shot_preview', { mode: 'name', layer: 1, name: 'Wide' }), false);
+});
+
+test('unknown layer or no shot is false', async () => {
+	const h = harness({ running: true }, layers);
+	assert.equal(await h.check('shot_live', { mode: 'pick', shot: '2:10' }), false);
+	assert.equal(await h.check('shot_live', { mode: 'pick', shot: '__none__' }), false);
+});
