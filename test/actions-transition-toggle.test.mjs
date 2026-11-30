@@ -23,3 +23,37 @@ function harness(state = null) {
 }
 
 // Tests go below this line.
+
+const cutSelected = { switcher: { transitions: [{ name: 'Cut', selected: true }, { name: 'Smooth', selected: false }], speed: '' } }
+const smoothSelected = { switcher: { transitions: [{ name: 'Cut', selected: false }, { name: 'Smooth', selected: true }], speed: '' } }
+
+test('Cut selected switches to Smooth', async () => {
+	const h = harness(cutSelected);
+	await h.run('transition_toggle', { a: 'Cut', b: 'Smooth' });
+	assert.deepEqual(h.sent, [{ cmd: 'transition', name: 'Smooth' }]);
+});
+
+test('Smooth selected switches back to Cut', async () => {
+	const h = harness(smoothSelected);
+	await h.run('transition_toggle', { a: 'Cut', b: 'Smooth' });
+	assert.deepEqual(h.sent, [{ cmd: 'transition', name: 'Cut' }]);
+});
+
+test('no state yet picks the first transition', async () => {
+	const h = harness(null);
+	await h.run('transition_toggle', { a: 'Cut', b: 'Smooth' });
+	assert.deepEqual(h.sent, [{ cmd: 'transition', name: 'Cut' }]);
+});
+
+test('names are trimmed', async () => {
+	const h = harness(cutSelected);
+	await h.run('transition_toggle', { a: ' Smooth ', b: 'Cut' });
+	assert.deepEqual(h.sent, [{ cmd: 'transition', name: 'Smooth' }]);
+});
+
+test('a missing name only logs a warning', async () => {
+	const h = harness(cutSelected);
+	await h.run('transition_toggle', { a: '', b: 'Cut' });
+	assert.deepEqual(h.sent, []);
+	assert.deepEqual(h.logs, [['warn', 'Toggle transitions: choose both transitions']]);
+});
