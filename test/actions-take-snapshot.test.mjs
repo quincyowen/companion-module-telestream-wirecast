@@ -23,3 +23,38 @@ function harness(state = null) {
 }
 
 // Tests go below this line.
+
+test('take live and preview by list or by name', async () => {
+	const h = harness();
+	await h.run('take_live', { mode: 'pick', shot: '1:10' });
+	await h.run('preview_shot', { mode: 'name', layer: 1, name: 'Wide' });
+	assert.deepEqual(h.sent, [{ cmd: 'take', layerId: 1, shotId: 10, live: true }, { cmd: 'take', layerId: 1, shotName: 'Wide', live: false }]);
+});
+
+test('no shot selected only logs a warning', async () => {
+	const h = harness();
+	await h.run('take_live', { mode: 'pick', shot: '__none__' });
+	assert.deepEqual(h.sent, []);
+	assert.deepEqual(h.logs, [['warn', 'Take shot live: no shot selected']]);
+});
+
+test('snapshot path uses variables and is trimmed', async () => {
+	const h = harness();
+	await h.run('snapshot', { path: '$(custom:snapdir)/snap.png ' });
+	assert.deepEqual(h.sent, [{ cmd: 'snapshot', path: '/Users/av/Pictures/snap.png' }]);
+});
+
+test('blank snapshot path only logs a warning', async () => {
+	const h = harness();
+	await h.run('snapshot', { path: '  ' });
+	assert.deepEqual(h.sent, []);
+	assert.deepEqual(h.logs, [['warn', 'Save snapshot: no file path given']]);
+});
+
+test('go and playlist', async () => {
+	const h = harness();
+	await h.run('go', { target: 'doc' });
+	await h.run('go', { target: '1' });
+	await h.run('playlist', { layer: '1', direction: 'prev' });
+	assert.deepEqual(h.sent, [{ cmd: 'go' }, { cmd: 'go', layerId: 1 }, { cmd: 'playlist', layerId: 1, direction: 'prev' }]);
+});
